@@ -1,0 +1,33 @@
+node_modules/
+dist/
+build/
+.env
+.env.*
+!.env.example
+
+# Logs
+*.log
+logs/
+
+# Pipeline output
+results/
+tool-logs-*.jsonl
+
+# OS / editors
+.DS_Store
+.idea/
+.vscode/
+*.swp
+.cursor/
+.planning/
+
+# Bun / Node
+bun.lockb
+.yarn/
+.pnp.*
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# TypeScript
+*.tsbuildinfo
