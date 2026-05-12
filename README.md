@@ -1,6 +1,6 @@
 # tradgers
 
-`tradgers` is a standalone harness for running portfolio-construction agents across OpenAI, Gemini, xAI, DeepSeek, GLM, and OpenRouter against the same financial tool surface. Tool calls are local function calls, not RPC — agents query Alpaca, Yahoo Finance, FRED, and Tavily directly through typed handlers in this repo.
+`tradgers` is a standalone harness for running portfolio-construction agents across OpenAI, Gemini, xAI, DeepSeek, GLM, and OpenRouter against the same financial tool surface. Agents query Alpaca, Yahoo Finance, FRED, and Tavily through an inline, in-process tool registry defined in this repo.
 
 
 > [!NOTE]
@@ -8,7 +8,7 @@
 
 ## Features
 
-- **Inline tool registry** — `listTools` / `callTool` over local handlers; one registry per pipeline run, no transport layer.
+- **Inline tool registry** — `listTools` / `callTool` over local handlers; one registry per pipeline run.
 - **Eight tool groups** — market, stock, research, technicals, options, earnings, portfolio, Tavily web search.
 - **Six LLM providers** — OpenAI (GPT-5.2/5.4/5.5), Gemini, xAI, DeepSeek, GLM, OpenRouter — behind a single tool-calling loop.
 - **Specialist agents** — orchestrator, screener, fundamental, valuation, technical, sentiment, catalyst, macro, risk, constructor.
@@ -84,8 +84,6 @@ Provider ── TradingPipeline ── InlineToolRegistry (per run)
 3. Agents execute through provider's tool-calling loop.
 4. Tool handlers call typed services in `src/data`.
 5. Services hit external APIs.
-
-No HTTP MCP transport sits between agent and tool.
 
 ## Layout
 

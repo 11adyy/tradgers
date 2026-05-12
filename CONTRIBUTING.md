@@ -66,7 +66,7 @@ If your idea doesn't fit above, open an issue describing the problem before open
 
 - **TypeScript strict** — no `any` without justification; prefer `unknown` + narrowing
 - **Zod schemas** are source of truth for tool I/O — derive types via `z.infer`
-- **No HTTP transport between agent and tool** — tool calls stay in-process; new tools register through `InlineToolRegistry`
+- **Tool calls stay in-process** — new tools register through `InlineToolRegistry`
 - **Pure handlers where possible** — push side effects (Alpaca orders, file writes) to the CLI/execute layer
 - **Two-stage rule** — `run` produces artifacts only; `execute` is the single path that places orders. Don't blur this line.
 - **Naming** — files `kebab-case.ts`, types `PascalCase`, functions/vars `camelCase`

@@ -1,7 +1,7 @@
 {
     "name": "tradgers",
     "version": "0.1.0",
-    "description": "Financial data tools as inline, in-process functions — a full MCP → inline tool port with multi-provider LLM harness.",
+    "description": "Multi-provider LLM harness for portfolio-construction agents with an inline, in-process financial tool registry.",
     "type": "module",
     "private": false,
     "main": "./src/index.ts",
