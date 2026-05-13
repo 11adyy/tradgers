@@ -55,13 +55,20 @@ function resolveClaudeBinary(): string | undefined {
                 ? "@anthropic-ai/claude-agent-sdk-darwin-arm64"
                 : "@anthropic-ai/claude-agent-sdk-darwin-x64",
         );
+    } else if (process.platform === "win32") {
+        candidates.push(
+            process.arch === "arm64"
+                ? "@anthropic-ai/claude-agent-sdk-win32-arm64"
+                : "@anthropic-ai/claude-agent-sdk-win32-x64",
+        );
     }
 
+    const binaryName = process.platform === "win32" ? "claude.exe" : "claude";
     const req = createRequire(import.meta.url);
     for (const pkg of candidates) {
         try {
             const pkgPath = req.resolve(`${pkg}/package.json`);
-            const binary = join(dirname(pkgPath), "claude");
+            const binary = join(dirname(pkgPath), binaryName);
             if (existsSync(binary)) return binary;
         } catch {
             // package not installed — try next

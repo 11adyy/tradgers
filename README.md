@@ -1,6 +1,6 @@
 # tradgers
 
-`tradgers` is a standalone harness for running portfolio-construction agents across OpenAI, Gemini, xAI, DeepSeek, GLM, and OpenRouter against the same financial tool surface. Agents query Alpaca, Yahoo Finance, FRED, and Tavily through an inline, in-process tool registry defined in this repo.
+`tradgers` is a standalone harness for running portfolio-construction agents across OpenAI, Anthropic, Gemini, xAI, DeepSeek, GLM, and OpenRouter against the same financial tool surface. Agents query Alpaca, Yahoo Finance, FRED, and Tavily through an inline, in-process tool registry defined in this repo.
 
 
 > [!NOTE]
@@ -10,7 +10,7 @@
 
 - **Inline tool registry** — `listTools` / `callTool` over local handlers; one registry per pipeline run.
 - **Eight tool groups** — market, stock, research, technicals, options, earnings, portfolio, Tavily web search.
-- **Six LLM providers** — OpenAI (GPT-5.2/5.4/5.5), Gemini, xAI, DeepSeek, GLM, OpenRouter — behind a single tool-calling loop.
+- **Seven LLM providers** — OpenAI (GPT-5.2/5.4/5.5), Anthropic (Claude Opus 4.7 / Sonnet 4.6 / Haiku 4.5), Gemini, xAI, DeepSeek, GLM, OpenRouter — behind a single tool-calling loop.
 - **Specialist agents** — orchestrator, screener, fundamental, valuation, technical, sentiment, catalyst, macro, risk, constructor.
 - **Two-stage pipeline** — `run` emits a portfolio-construction JSON artifact; `execute` reads it and places orders via Alpaca (paper by default).
 - **Provider-agnostic schemas** — Zod definitions converted to each provider's tool-call format with shared retry/loop logic.
@@ -98,14 +98,32 @@ Provider ── TradingPipeline ── InlineToolRegistry (per run)
 
 ## Requirements
 
-- [Bun](https://bun.sh) `>= 1.1.0`
+- [Bun](https://bun.sh) `>= 1.1.0` — supported on macOS (x64/arm64), Linux (x64/arm64, glibc or musl), and Windows (x64/arm64).
 - API keys for the providers you intend to exercise (see [Environment](#environment))
 
 ## Quick Start
 
+macOS / Linux (bash/zsh):
+
 ```bash
 bun install
 cp .env.example .env   # fill in keys you actually need
+bun run typecheck
+```
+
+Windows (PowerShell):
+
+```powershell
+bun install
+Copy-Item .env.example .env   # fill in keys you actually need
+bun run typecheck
+```
+
+Windows (cmd.exe):
+
+```cmd
+bun install
+copy .env.example .env
 bun run typecheck
 ```
 
@@ -115,10 +133,16 @@ Run a portfolio-construction pipeline:
 bun run tradgers -- run --model gpt-5.2-medium
 ```
 
-Execute the resulting orders file (paper by default):
+Execute the resulting orders file (paper by default). Path separators differ per OS:
 
 ```bash
+# macOS / Linux
 bun run tradgers -- execute ./results/openai/gpt-5.2-medium/portfolio-construction-2026-04-16T07-00-00.json
+```
+
+```powershell
+# Windows PowerShell
+bun run tradgers -- execute .\results\openai\gpt-5.2-medium\portfolio-construction-2026-04-16T07-00-00.json
 ```
 
 > [!WARNING]
@@ -137,6 +161,8 @@ tradgers run --model gpt-5.2-medium
 tradgers execute ./results/<...>.json
 ```
 
+On Windows, `bun link` creates a `tradgers.cmd` shim on `PATH`; the commands above work unchanged from PowerShell or cmd.
+
 ## Environment
 
 Copy `.env.example` to `.env`. Nothing is required unless you exercise that integration.
@@ -153,12 +179,25 @@ Yahoo Finance needs no key.
 
 **LLM providers** — set at least one:
 
-`OPENAI_API_KEY`, `GEMINI_API_KEY`, `XAI_API_KEY`, `DEEPSEEK_API_KEY`, `GLM_API_KEY`, `OPENROUTER_API_KEY`
+`OPENAI_API_KEY`, `ANTHROPIC_API_KEY`, `GEMINI_API_KEY`, `XAI_API_KEY`, `DEEPSEEK_API_KEY`, `GLM_API_KEY`, `OPENROUTER_API_KEY`
+
+**Anthropic models**
+
+| Model id | Notes |
+|---|---|
+| `claude-opus-4-7` | Default Anthropic model |
+| `claude-opus-4-7-high` | Reasoning effort `high` |
+| `claude-opus-4-7-max` | Reasoning effort `max` |
+| `claude-sonnet-4-6` | |
+| `claude-haiku-4-5` | |
+
+The Anthropic adapter runs through `@anthropic-ai/claude-agent-sdk`, which ships a native `claude` binary as an optional dependency. The provider resolves that binary automatically for macOS (`darwin-arm64`, `darwin-x64`), Linux (`linux-x64`/`arm64`, glibc + musl), and Windows (`win32-x64`, `win32-arm64`). Override the resolved path with `CLAUDE_CODE_EXECUTABLE` if needed (e.g. pointing at an existing `claude` install, or `claude.exe` on Windows).
 
 **Optional**
 
 - `IROK_MODEL` — default model id when `--model` is omitted.
 - `ALPACA_API_KEY_<PROVIDER>` / `ALPACA_SECRET_KEY_<PROVIDER>` — per-model paper credentials for `execute`. Falls back to the global `ALPACA_*` keys.
+- `CLAUDE_CODE_EXECUTABLE` — absolute path to the `claude` binary the Anthropic provider should use. Only needed if auto-resolution from the SDK's optional deps fails.
 
 ## Scripts
 
