@@ -4,7 +4,8 @@ export type ProviderId =
   | "xai"
   | "deepseek"
   | "glm"
-  | "openrouter";
+  | "openrouter"
+  | "anthropic";
 
 export interface ModelSpec {
   modelId: string;
@@ -188,6 +189,36 @@ const MODEL_SPECS: ReadonlyArray<ModelSpec> = [
     apiKeyEnv: "OPENROUTER_API_KEY",
     displayName: "MiniMax M2 (OpenRouter)",
   },
+  {
+    modelId: "claude-opus-4-7",
+    provider: "anthropic",
+    apiKeyEnv: "ANTHROPIC_API_KEY",
+    displayName: "Claude Opus 4.7",
+  },
+  {
+    modelId: "claude-opus-4-7-high",
+    provider: "anthropic",
+    apiKeyEnv: "ANTHROPIC_API_KEY",
+    displayName: "Claude Opus 4.7 (high)",
+  },
+  {
+    modelId: "claude-opus-4-7-max",
+    provider: "anthropic",
+    apiKeyEnv: "ANTHROPIC_API_KEY",
+    displayName: "Claude Opus 4.7 (max)",
+  },
+  {
+    modelId: "claude-sonnet-4-6",
+    provider: "anthropic",
+    apiKeyEnv: "ANTHROPIC_API_KEY",
+    displayName: "Claude Sonnet 4.6",
+  },
+  {
+    modelId: "claude-haiku-4-5",
+    provider: "anthropic",
+    apiKeyEnv: "ANTHROPIC_API_KEY",
+    displayName: "Claude Haiku 4.5",
+  },
 ] as const;
 
 export const PROVIDER_DEFAULT_MODELS: Record<ProviderId, string> = {
@@ -197,6 +228,7 @@ export const PROVIDER_DEFAULT_MODELS: Record<ProviderId, string> = {
   deepseek: "deepseek-v4-flash",
   glm: "glm-4.7",
   openrouter: "minimax/minimax-m2",
+  anthropic: "claude-opus-4-7",
 };
 
 const modelLookup = new Map<string, ModelSpec>(

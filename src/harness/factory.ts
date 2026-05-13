@@ -38,6 +38,10 @@ async function createProviderInstance(
       const { OpenRouterProvider } = await import("./providers/openrouter-provider.js");
       return new OpenRouterProvider(apiKey, modelId);
     }
+    case "anthropic": {
+      const { AnthropicProvider } = await import("./providers/anthropic-provider.js");
+      return new AnthropicProvider(apiKey, modelId);
+    }
   }
 }
 

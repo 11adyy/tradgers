@@ -11,3 +11,4 @@ export { DeepSeekProvider } from "./deepseek-provider.js";
 export { GLMProvider } from "./glm-provider.js";
 export { OpenAIProvider } from "./openai-provider.js";
 export { OpenRouterProvider } from "./openrouter-provider.js";
+export { AnthropicProvider } from "./anthropic-provider.js";
