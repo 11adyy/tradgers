@@ -5,6 +5,7 @@ Thanks for considering a contribution. `tradgers` is a multi-provider LLM harnes
 ## Quick Start
 
 ```bash
+git clone https://github.com/11adyy/tradgers.git
 cd tradgers
 bun install
 cp .env.example .env  # fill provider keys you plan to use

@@ -1,7 +1,6 @@
-# tradgers
+# Tradgers
 
 `tradgers` is a standalone harness for running portfolio-construction agents across OpenAI, Anthropic, Gemini, xAI, DeepSeek, GLM, and OpenRouter against the same financial tool surface. Agents query Alpaca, Yahoo Finance, FRED, and Tavily through an inline, in-process tool registry defined in this repo.
-
 
 > [!NOTE]
 > `run` produces an artifact. `execute` places orders. They are always separate commands. `run` never touches a broker; `execute --live` is the only path to real order placement.
